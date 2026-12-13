@@ -51,7 +51,17 @@ data/         Veri kaynağı bilgisi
 
 ## Veri Kalitesi Bulguları
 
-(Analiz sonrası doldurulacak)
+Analizden önce 5 kontrol yapıldı (`sql/03_data_quality_checks.sql`):
+
+| Bulgu | Sonuç | Analizdeki karşılığı |
+|---|---|---|
+| Sipariş durumu dağılımı | %97 teslim edildi (96.478), kalanı yolda/iptal | Teslimat analizi sadece `delivered` siparişlerle yapıldı |
+| Teslim tarihi `delivered` olup boş | 8 sipariş | Analizden çıkarıldı |
+| Kargo tarihi sipariş tarihinden önce | 166 sipariş | Mantıksız tarih, teslim süresi hesabından çıkarıldı |
+| Teslim tarihi kargo tarihinden önce | 23 sipariş | Mantıksız tarih, teslim süresi hesabından çıkarıldı |
+| Ürünsüz sipariş (`order_items`'ta yok) | 775 sipariş | Satış hesabı `order_items` üzerinden yapıldığı için dışarıda kalır |
+| Ödemesiz sipariş | 1 sipariş | Etkisi ihmal edilebilir |
+| `products` kategorisi çeviri tablosunda yok | 2 kategori | `LEFT JOIN` kullanıldı |
 
 ## Analizler ve Bulgular
 
