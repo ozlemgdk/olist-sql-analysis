@@ -65,7 +65,33 @@ Analizden önce 5 kontrol yapıldı (`sql/03_data_quality_checks.sql`):
 
 ## Analizler ve Bulgular
 
-(Analiz sonrası doldurulacak)
+### 1. Aylık satış trendi (`sql/04_monthly_sales_trend.sql`)
+CTE ve LAG ile aylık sipariş sayısı, gelir ve bir önceki aya göre büyüme oranı hesaplandı.
+- Satışlar 2017 boyunca düzenli büyüdü; Kasım 2017'de (Black Friday) 7.289 siparişle zirve yaptı (+%52,37).
+- Ocak 2017'deki çok yüksek büyüme yüzdesi yanıltıcıdır: Aralık 2016'da yalnızca 1 sipariş vardır. Bu yüzden analiz dönemi Ocak 2017 – Ağustos 2018 alınmıştır.
+
+### 2. Genel gecikme oranı (`sql/05_delivery_delay_analysis.sql`)
+Gecikme: müşteriye teslim tarihi > tahmini teslim tarihi. Tarihleri tutarsız 189 kayıt analiz dışı bırakıldı.
+- 96.281 teslim edilen siparişin 7.822'si (%8,12) gecikmeli.
+
+### 3. Eyalet bazlı teslimat süresi ve gecikme
+| Eyalet | Teslim | Ort. teslim (gün) | Gecikme oranı |
+|---|---|---|---|
+| AL | 397 | 24,50 | %23,93 |
+| MA | 714 | 21,55 | %19,75 |
+| PI | 473 | 19,45 | %16,07 |
+| SP | 40.427 | 8,70 | %5,90 |
+
+- En çok geciken eyaletler kuzeydoğuda. AL'de gecikme oranı SP'nin 4 katı.
+- En çok gecikmeli sipariş sayısı SP'de, ama bunun sebebi siparişlerin %42'sinin SP'den gelmesi. Karşılaştırmada sayı yerine oran kullanıldı.
+
+### 4. Gecikmenin yorum puanına etkisi
+| Teslim durumu | Sipariş | Ortalama puan (1-5) |
+|---|---|---|
+| Gecikmeli | 7.696 | 2,57 |
+| Zamanında | 88.469 | 4,29 |
+
+- Geciken siparişlerin puanı ortalama 1,7 puan düşük. Teslimat performansı müşteri memnuniyetini doğrudan etkiliyor.
 
 ## Dashboard
 
