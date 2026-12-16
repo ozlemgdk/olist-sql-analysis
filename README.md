@@ -95,7 +95,7 @@ Gecikme: müşteriye teslim tarihi > tahmini teslim tarihi. Tarihleri tutarsız 
 
 ## Dashboard
 
-(Excel dashboard ekran görüntüsü eklenecek)
+"Excel (Power Query) dashboard hazırlanıyor."
 
 ## Kullanılan Araçlar
 
