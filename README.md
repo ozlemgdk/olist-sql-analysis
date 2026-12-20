@@ -95,7 +95,17 @@ Gecikme: müşteriye teslim tarihi > tahmini teslim tarihi. Tarihleri tutarsız 
 
 ## Dashboard
 
-"Excel (Power Query) dashboard hazırlanıyor."
+SQL'de hazırlanan 4 VIEW (`sql/07_views_for_excel.sql`), Excel'e **Power Query** ile bağlandı. Veri değiştiğinde "Tümünü Yenile" ile dashboard güncellenir.
+
+![Dashboard](dashboard/dashboard.png)
+
+**İçerik:**
+- **KPI kartları:** Toplam sipariş (96.478), toplam gelir (13,2 milyon), gecikme oranı (%8,12), zamanında/gecikmeli sipariş puanı (4,29 / 2,57)
+- **Aylık gelir trendi:** 2017 boyunca büyüme, Kasım 2017'de Black Friday zirvesi
+- **Eyaletlere göre gecikme oranı:** Kuzeydoğu eyaletlerinde (AL, MA, PI) gecikme en yüksek
+- **En çok gelir getiren 10 kategori**
+
+Dosya: `dashboard/olist_dashboard.xlsx`
 
 ## Kullanılan Araçlar
 
