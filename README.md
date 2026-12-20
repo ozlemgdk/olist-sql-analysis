@@ -37,7 +37,7 @@ SQL Server ile Brezilya e-ticaret verisi (Olist) üzerinde veri kalitesi kontrol
 
 ```
 sql/          SQL scriptleri (sırayla çalıştırılır)
-dashboard/    Excel dashboard
+dashboard/    olist_dashboard.xlsx, dashboard.png
 docs/         ER diyagramı, ekran görüntüleri
 data/         Veri kaynağı bilgisi
 ```
