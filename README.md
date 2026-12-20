@@ -97,7 +97,7 @@ Gecikme: müşteriye teslim tarihi > tahmini teslim tarihi. Tarihleri tutarsız 
 
 SQL'de hazırlanan 4 VIEW (`sql/07_views_for_excel.sql`), Excel'e **Power Query** ile bağlandı. Veri değiştiğinde "Tümünü Yenile" ile dashboard güncellenir.
 
-![Dashboard](dashboard/dashboard.png)
+![Dashboard](https://github.com/ozlemgdk/olist-sql-analysis/blob/main/dashboard.png?raw=true)
 
 **İçerik:**
 - **KPI kartları:** Toplam sipariş (96.478), toplam gelir (13,2 milyon), gecikme oranı (%8,12), zamanında/gecikmeli sipariş puanı (4,29 / 2,57)
